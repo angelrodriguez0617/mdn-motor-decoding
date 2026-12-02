@@ -57,4 +57,4 @@ python -m venv .venv-mujoco
 .\.venv-mujoco\Scripts\python.exe -m ipykernel install --user --name mujoco-demo --display-name "Python (MuJoCo demo)"
 ```
 
-Then open `mujoco_demo.ipynb`, select a virtual environment with MuJoCo then run the setup cell, and run any play cell (Actual / MDN / Baseline).
+Then open `mujoco_demo.ipynb`, select a virtual environment with MuJoCo then run the setup cell, then the "Open the demo" cell." Follow on-screen button commands 1/2/3 etc. to change which sample and type of prediction Actual/MDN/Baseline is playing.
