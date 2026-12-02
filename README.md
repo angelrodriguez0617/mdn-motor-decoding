@@ -49,12 +49,6 @@ It includes:
 
 `mujoco_demo.ipynb` plays actual / MDN / baseline hand velocities from `predictions/` on the Python MuJoCo viewer.
 
-The demo requires `numpy`, `mujoco`, `ipykernel`. From the repo root in you can create a virtual environment for the demo via:
+The demo requires `numpy`, `mujoco`, `ipykernel` in the virtual environment being used to run it.
 
-```text
-python -m venv .venv-mujoco
-.\.venv-mujoco\Scripts\python.exe -m pip install -r requirements-demo.txt
-.\.venv-mujoco\Scripts\python.exe -m ipykernel install --user --name mujoco-demo --display-name "Python (MuJoCo demo)"
-```
-
-Then open `mujoco_demo.ipynb`, select a virtual environment with MuJoCo then run the setup cell, then the "Open the demo" cell." Follow on-screen button commands 1/2/3 etc. to change which sample and type of prediction Actual/MDN/Baseline is playing.
+To Run: open `mujoco_demo.ipynb`, select a virtual environment with MuJoCo then run the setup cell, then the "Open the demo" cell." Follow on-screen button commands 1/2/3 etc. to change which sample and type of prediction Actual/MDN/Baseline is playing.
