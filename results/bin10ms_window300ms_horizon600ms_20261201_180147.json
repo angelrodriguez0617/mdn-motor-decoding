@@ -1,0 +1,20 @@
+{
+  "config": {
+    "bin_size_ms": 10,
+    "window_size_ms": 300,
+    "horizon_size_ms": 600,
+    "window_bins": 30,
+    "horizon_bins": 60,
+    "n_components": 5
+  },
+  "metrics": {
+    "baseline_rmse": 123.96624755859375,
+    "baseline_mae": 48.19825744628906,
+    "baseline_r2": 0.13780182684140985,
+    "mdn_rmse_from_mean": 125.69439697265625,
+    "mdn_mae_from_mean": 46.65910339355469,
+    "mdn_r2_from_mean": 0.11359534327609289,
+    "mdn_nll": 7.165131092071533,
+    "mdn_90pct_interval_coverage": 0.8067116060961314
+  }
+}
