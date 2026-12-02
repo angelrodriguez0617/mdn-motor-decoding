@@ -32,7 +32,7 @@ To remove the environment completely:
 conda env remove --name mdn-motor-decoding
 ```
 
-## Notebook
+## Notebooks
 
 The main implementation is in `mdn_future_motor_intent.ipynb`.
 
@@ -44,3 +44,17 @@ It includes:
 - Mixture Density Network decoder (mixture weights, means, and covariances)
 - Deterministic metrics: RMSE, MAE, R²
 - Probabilistic metrics: NLL, calibration, prediction interval coverage
+
+### MuJoCo hand demo
+
+`mujoco_demo.ipynb` plays actual / MDN / baseline hand velocities from `predictions/` on the Python MuJoCo viewer.
+
+The demo requires `numpy`, `mujoco`, `ipykernel`. From the repo root in you can create a virtual environment for the demo via:
+
+```text
+python -m venv .venv-mujoco
+.\.venv-mujoco\Scripts\python.exe -m pip install -r requirements-demo.txt
+.\.venv-mujoco\Scripts\python.exe -m ipykernel install --user --name mujoco-demo --display-name "Python (MuJoCo demo)"
+```
+
+Then open `mujoco_demo.ipynb`, select a virtual environment with MuJoCo then run the setup cell, and run any play cell (Actual / MDN / Baseline).

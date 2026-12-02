@@ -22,3 +22,4 @@ dependencies:
   - pip:
       - nlb-tools==0.0.4
       - dandi
+      - mujoco==3.2.7

@@ -1,2 +1,10 @@
 *.nwb
 .vscode/
+.venv-mujoco/
+mujoco-app/datalog/
+*.mjl
+__pycache__/
+mujoco-app/apicpp/
+mujoco-app/apimex/
+mujoco-app/doc/
+mujoco-app/program/
