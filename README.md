@@ -32,6 +32,13 @@ To remove the environment completely:
 conda env remove --name mdn-motor-decoding
 ```
 
+## Uncertainty comparison plots
+
+Run `python plot_uncertainty_comparison.py` to compare single-Gaussian and MDN
+90% interval coverage and mean interval width across prediction horizons. The
+script saves separate coverage and width plots under the repository-root
+`plots/` folder, with vx and vy shown in separate panels.
+
 ## Notebooks
 
 The main implementation is in `mdn_future_motor_intent.ipynb`.
