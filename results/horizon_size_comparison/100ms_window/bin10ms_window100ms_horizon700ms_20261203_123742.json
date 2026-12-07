@@ -1,0 +1,23 @@
+{
+  "config": {
+    "bin_size_ms": 10,
+    "window_size_ms": 100,
+    "horizon_size_ms": 700,
+    "window_bins": 10,
+    "horizon_bins": 70,
+    "n_components": 5
+  },
+  "metrics": {
+    "baseline_rmse": 128.24029541015625,
+    "baseline_mae": 49.488868713378906,
+    "baseline_r2": 0.0773061689253588,
+    "mdn_rmse_from_mean": 128.51361083984375,
+    "mdn_mae_from_mean": 47.744136810302734,
+    "mdn_r2_from_mean": 0.07336880777327326,
+    "mdn_nll": 7.2483086585998535,
+    "mdn_90pct_interval_coverage_vx": 0.8932904788886501,
+    "mdn_90pct_interval_coverage_vy": 0.882163302788144,
+    "mdn_mean_90pct_interval_width_vx": 213.41295636115547,
+    "mdn_mean_90pct_interval_width_vy": 222.52632473052049
+  }
+}
