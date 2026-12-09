@@ -14,6 +14,14 @@ DECODERS = {
     "single_gaussian": "Single Gaussian",
     "mdn": "Mixture Density Network",
 }
+DECODER_COLORS = {
+    "single_gaussian": "C0",
+    "mdn": "C1",
+}
+DIMENSION_STYLES = {
+    "vx": ("-", "o"),
+    "vy": ("--", "s"),
+}
 
 COVERAGE_METRICS = {
     "vx": "mdn_90pct_interval_coverage_vx",
@@ -95,41 +103,51 @@ def save_metric_plot(
     output_path: Path,
     is_coverage: bool = False,
 ) -> None:
-    figure, axes = plt.subplots(1, 2, figsize=(12, 5), sharex=True, sharey=True)
+    figure, axis = plt.subplots(figsize=(12, 5))
 
-    for axis, (dimension, metric_name) in zip(axes, metric_names.items()):
+    for dimension, metric_name in metric_names.items():
+        line_style, marker = DIMENSION_STYLES[dimension]
         for decoder, label in DECODERS.items():
             values = [
                 results[decoder][horizon][metric_name]
                 for horizon in horizons
             ]
-            axis.plot(horizons, values, marker="o", label=label)
-
-        axis.set_title("{} velocity ({})".format(dimension.upper(), dimension))
-        axis.set_xlabel("Prediction horizon (ms)")
-        axis.set_ylabel(y_label if axis is axes[0] else "")
-        axis.set_xticks(horizons)
-        if is_coverage:
-            axis.axhline(
-                y=0.9,
-                color="gray",
-                linestyle="--",
-                linewidth=1.2,
-                label="Ideal (90%)",
+            axis.plot(
+                horizons,
+                values,
+                color=DECODER_COLORS[decoder],
+                linestyle=line_style,
+                marker=marker,
+                label="{} ({})".format(label, dimension),
             )
-            axis.yaxis.set_major_formatter(PercentFormatter(xmax=1.0))
-        axis.grid(True, alpha=0.3)
 
-    handles, labels = axes[0].get_legend_handles_labels()
-    figure.suptitle(title)
+    axis.set_xlabel("Prediction horizon (ms)", fontsize=15)
+    axis.set_ylabel(y_label, fontsize=15)
+    axis.set_xticks(horizons)
+    axis.tick_params(axis="both", labelsize=14)
+    if is_coverage:
+        axis.axhline(
+            y=0.9,
+            color="black",
+            linestyle="-",
+            linewidth=1.8,
+            label="Ideal (90%)",
+            zorder=1,
+        )
+        axis.yaxis.set_major_formatter(PercentFormatter(xmax=1.0))
+    axis.grid(True, alpha=0.3)
+
+    handles, labels = axis.get_legend_handles_labels()
+    figure.suptitle(title, fontsize=18)
     figure.legend(
         handles,
         labels,
         loc="lower center",
-        ncol=len(labels),
+        ncol=3 if is_coverage else 2,
+        fontsize=13,
         bbox_to_anchor=(0.5, 0.02),
     )
-    figure.tight_layout(rect=(0, 0.12, 1, 0.94))
+    figure.tight_layout(rect=(0, 0.17, 1, 0.91))
     figure.savefig(output_path, dpi=300)
     plt.close(figure)
 
