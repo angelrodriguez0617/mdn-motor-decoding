@@ -95,7 +95,7 @@ def save_metric_plot(
     output_path: Path,
     is_coverage: bool = False,
 ) -> None:
-    figure, axes = plt.subplots(1, 2, figsize=(12, 5), sharex=True)
+    figure, axes = plt.subplots(1, 2, figsize=(12, 5), sharex=True, sharey=True)
 
     for axis, (dimension, metric_name) in zip(axes, metric_names.items()):
         for decoder, label in DECODERS.items():
@@ -107,7 +107,7 @@ def save_metric_plot(
 
         axis.set_title("{} velocity ({})".format(dimension.upper(), dimension))
         axis.set_xlabel("Prediction horizon (ms)")
-        axis.set_ylabel(y_label)
+        axis.set_ylabel(y_label if axis is axes[0] else "")
         axis.set_xticks(horizons)
         if is_coverage:
             axis.axhline(
